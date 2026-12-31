@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read the Label: Food Science Mythbusters</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:"Open Sans";font-weight:600;font-display:swap;src:url(images/fonts/open-sans-600.woff2)}
+@font-face{font-family:"Open Sans";font-weight:800;font-display:swap;src:url(images/fonts/open-sans-800.woff2)}
+@font-face{font-family:"Courier Prime";font-weight:700;font-display:swap;src:url(images/fonts/courier-prime-700.woff2)}
+:root{--ink:#0b1030;--yellow:#ffd23f;--red:#b3202a;--teal:#0f574c;
+--glass:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.62));
+--dark:linear-gradient(160deg,rgba(11,16,48,.74),rgba(15,60,70,.68));
+--edge:1px solid rgba(255,255,255,.8);--lift:0 24px 60px rgba(11,16,48,.22),inset 0 1px 0 rgba(255,255,255,.9)}
+*{box-sizing:border-box}
+html{background:#cfe9f3}
+body{margin:0;font:600 18px/1.65 "Open Sans",Arial,sans-serif;color:var(--ink)}
+.scene{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-1}
+header,section,.logos,.claim,.go{-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+header{position:fixed;z-index:5;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;padding:8px 8px 8px 24px;border-radius:32px;background:rgba(11,16,48,.7);border:1px solid rgba(255,255,255,.28);box-shadow:0 12px 34px rgba(11,16,48,.28);color:#fff;white-space:nowrap}
+header b{font-weight:800;font-size:18px}
+header b span,footer span{color:var(--yellow)}
+nav{display:flex;gap:2px}
+nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:22px;font-size:15px;transition:background .2s}
+nav a:hover{background:rgba(255,255,255,.18)}
+nav a.on{background:var(--yellow);color:var(--ink)}
+#menu{display:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.page{display:none}.page.on{display:block}
+.hero{min-height:88vh;min-height:88svh;padding:112px 20px 40px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero.short{min-height:84vh;min-height:84svh}
+h1{margin:0;font-weight:800;font-size:clamp(38px,6.6vw,92px);line-height:1.08;letter-spacing:-.01em;color:#fff;-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;text-wrap:balance}
+h1 span{display:block;color:var(--yellow)}
+@media(min-width:941px){#home h1{font-size:clamp(38px,5.4vw,84px)}#home h1 span{display:inline}}
+.short h1 span{font-size:.62em;margin-top:.15em}
+.claim{position:relative;margin-top:22px;padding:16px 30px;border-radius:24px;background:var(--glass);border:var(--edge);box-shadow:var(--lift);font-weight:800;font-size:clamp(17px,2vw,25px);line-height:1.35;max-width:620px}
+.stamp{position:absolute;right:-34px;bottom:-34px;transform:rotate(-7deg);background:#f4efe2;color:var(--red);border:3px double var(--red);outline:4px solid #f4efe2;padding:5px 14px;font:700 clamp(17px,2vw,26px)/1.2 "Courier Prime",monospace;box-shadow:0 8px 18px rgba(11,16,48,.3)}
+.go{margin-top:44px;display:inline-block;padding:13px 28px;border-radius:30px;background:rgba(11,16,48,.72);border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-weight:800;transition:background .2s}
+.go:hover{background:var(--ink)}
+section,.logos{width:min(1120px,calc(100% - 40px));margin:0 auto 32px;border-radius:32px;background:var(--glass);border:var(--edge);box-shadow:var(--lift)}
+section{padding:48px 52px}
+section.dark{background:var(--dark);color:#fff;border-color:rgba(255,255,255,.3);box-shadow:0 24px 60px rgba(11,16,48,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.logos{background:rgba(255,255,255,.9);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 72px;padding:20px 28px}
+.logos img{height:88px;width:auto;max-width:100%}
+h2{font-weight:800;font-size:clamp(27px,3.2vw,38px);line-height:1.2;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+h3{font-weight:800;font-size:22px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 16px}
+section>p,section>ul{max-width:760px}
+section>:last-child,.two>div>:last-child{margin-bottom:0}
+.two,.three{display:grid;gap:40px;align-items:center}
+.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr);align-items:start;gap:28px}
+.two+.two{margin-top:52px}
+.two>*,.three>*{min-width:0}
+img.shot,video{display:block;width:100%;border-radius:20px;border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(11,16,48,.24)}
+video{background:#000;aspect-ratio:16/9}
+.three .shot{margin-bottom:18px}
+blockquote{margin:0 0 18px;font-weight:800;font-size:clamp(20px,2.3vw,27px);line-height:1.35;max-width:860px}
+.src{font-size:15px;color:#3c4260}
+.dark .src{color:#d5ebe4}
+a{color:#0b4a41}
+.todo{background:var(--yellow);color:var(--ink);padding:1px 6px;border-radius:6px}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:560px;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid rgba(11,16,48,.25)}
+th{font-weight:800}tr:last-child td{border-bottom:0}
+.person{display:grid;grid-template-columns:88px 1fr;gap:20px;align-items:center;padding:18px 0;border-top:1px solid rgba(11,16,48,.18)}
+.person img{width:88px;height:88px}
+.person p{margin:0}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:28px}
+ol.refs{padding-left:28px;margin:0}ol.refs li{margin-bottom:14px;overflow-wrap:anywhere}
+ul,ol{padding-left:24px}
+footer{margin-top:64px;background:rgba(11,16,48,.94);color:#fff;text-align:center;padding:30px 24px;font-weight:800;font-size:20px}
+footer p{margin:12px 0 0;font-weight:600;font-size:14px;line-height:1.7;color:#a9b0c3}
+@media(max-width:940px){
+header{left:12px;right:12px;top:12px;transform:none;flex-wrap:wrap;justify-content:space-between;gap:0;padding:6px 6px 6px 20px}
+#menu{display:block;border:0;border-radius:24px;padding:10px 20px;background:var(--yellow);color:var(--ink);font:800 15px "Open Sans",Arial,sans-serif;cursor:pointer}
+nav{display:none;flex-direction:column;width:100%;padding:8px 14px 8px 0}
+header.open nav{display:flex}nav a{padding:11px 16px;font-size:17px}}
+@media(max-width:760px){
+.two,.three,.team{grid-template-columns:1fr;gap:26px}.team{gap:0}.two+.two{margin-top:40px}
+.two>img.shot{order:-1}
+section{padding:30px 22px}section,.logos{width:calc(100% - 24px);border-radius:26px;margin-bottom:20px}
+.logos{gap:12px 26px;padding:16px}.logos img{height:58px}
+.hero{padding-top:92px}.stamp{right:-4px;bottom:-30px}.claim{padding:14px 20px 20px}}
+@media(prefers-reduced-transparency:reduce){section,.claim{background:#fff}section.dark{background:var(--ink)}header{background:var(--ink)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.yt{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:20px;box-shadow:0 14px 34px rgba(11,16,48,.24)}
+</style>
+</head>
+<body>
+<header><b>Read the <span>Label</span></b>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="#home">Home</a><a href="#science">The Science</a><a href="#microbes">Microbes &amp; Safety</a><a href="#community">Community</a><a href="#team">Our Team</a><a href="#references">References</a></nav></header>
+
+<main>
+<div class="page" id="home">
+<picture><source media="(max-aspect-ratio:4/5)" srcset="images/bg-home-phone.jpg"><img class="scene" src="images/bg-home.jpg" alt=""></picture>
+<div class="hero"><h1>Food Science <span>Mythbusters</span></h1>
+<div class="claim">“Natural foods are always healthier than processed foods.”<div class="stamp">MYTH OR FACT?</div></div>
+<a class="go" href="#video">Watch the video</a></div>
+<div class="logos"><img src="images/logo-upsi.png" alt="Universiti Pendidikan Sultan Idris logo"><img src="images/logo-fsm.png" alt="Faculty of Science and Mathematics, UPSI logo"></div>
+<section>
+<h2>Is “natural” always healthier?</h2>
+<p>Imagine you are hungry and in a hurry. You can grab a juice box that says “100% natural”, or a bag of frozen peas. Which one is healthier?</p>
+<p>Many people would pick the juice, because “natural” sounds good and “processed” sounds bad. We are seven students at Universiti Pendidikan Sultan Idris (UPSI) taking the Food Science and Nutrition course, and we checked whether science agrees.</p>
+</section>
+<section id="video" tabindex="-1">
+<h2>Watch the video</h2>
+<iframe class="yt" src="https://www.youtube-nocookie.com/embed/MQ2oSsFrSN0" title="Food Science Mythbusters video" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p class="src" style="margin-top:18px">English, with subtitles. All brands and labels in the video are invented for education.</p>
+</section>
+<section>
+<div class="two">
+<div><h2>Why this myth matters</h2>
+<p>You see the word “natural” on packets, in advertisements and all over social media. It is easy to believe, and it affects what we buy and feed our families.</p>
+<p>Believing it can lead to two mistakes:</p>
+<ul><li><b>Trusting “natural” too much.</b> Raw milk is natural, but it can carry harmful bacteria. Honey is natural, but it is still sugar.</li><li><b>Avoiding good food.</b> Frozen vegetables and canned tomatoes are processed, but they are still nutritious.</li></ul>
+<p>Food safety is a big part of this issue. The World Health Organization estimates that 866 million people, almost 1 in 9, fall ill from contaminated food every year.</p>
+<p class="src">Source: World Health Organization (2026)</p></div>
+<img class="shot" src="images/home-3-juice-or-peas.jpg" alt="A cartoon shopper choosing between a natural juice box and a bag of frozen peas">
+</div>
+</section>
+<section class="dark">
+<div class="two">
+<img class="shot" src="images/home-4-verdict.jpg" alt="A red stamp that reads Partly true, but misleading">
+<div><h2>Our verdict: partly true, but misleading</h2>
+<p><b>What is true:</b> eating a lot of ultra-processed food is linked to poorer health.</p>
+<p><b>What is wrong:</b> the word “always”. Freezing, cooking and pasteurising can keep food nutritious or make it safer, and some natural foods carry risks.</p>
+<p>So the better question is: how was this food processed, and what is inside it?</p></div>
+</div>
+</section>
+<section>
+<h2>Read a label in 3 steps</h2>
+<div class="three">
+<div><img class="shot" src="images/home-5-step-1.jpg" alt="Step 1: a pack being turned around to show the back"><h3>1. Flip the pack</h3><p>Ignore the big claim on the front. The useful facts are on the back.</p></div>
+<div><img class="shot" src="images/home-6-step-2.jpg" alt="Step 2: a nutrition table with the per 100 g column circled"><h3>2. Compare per 100 g</h3><p>Check the sugar, fat and sodium. Using “per 100 g” makes it easy to compare two products.</p></div>
+<div><img class="shot" src="images/home-7-step-3.jpg" alt="Step 3: an ingredient list ordered from the largest amount to the smallest"><h3>3. Read the ingredients</h3><p>They are listed from the largest amount to the smallest. If sugar comes first, that tells you a lot.</p></div>
+</div>
+<p class="src">Source: Food Regulations 1985 (Malaysia), regulations 11 and 18B</p>
+</section>
+<section>
+<div class="two">
+<div><h2>An easy guide for every meal</h2>
+<p>Follow the Malaysian Healthy Plate, or <i>Suku-Suku Separuh</i>: half your plate fruit and vegetables, a quarter grains, and a quarter protein.</p>
+<p>Frozen and canned vegetables count too. Have ultra-processed snacks and sugary drinks less often.</p>
+<p class="src">Source: Malaysian Dietary Guidelines 2020, Ministry of Health Malaysia</p></div>
+<img class="shot" src="images/home-8-healthy-plate.jpg" alt="The Malaysian Healthy Plate: half fruit and vegetables, a quarter grains and a quarter protein">
+</div>
+</section>
+</div>
+
+<div class="page" id="science">
+<picture><source media="(max-aspect-ratio:4/5)" srcset="images/bg-science-phone.jpg"><img class="scene" src="images/bg-science.jpg" alt=""></picture>
+<div class="hero short"><h1>The Science<span>What the evidence really says</span></h1></div>
+<section>
+<div class="two">
+<div><h2>What does “processed” mean?</h2>
+<p>A food is processed when it has been changed from its raw form. It may be washed, cut, cooked, frozen, dried, canned, fermented or pasteurised.</p>
+<p>That covers a huge range of food, so “processed” does not tell you much on its own.</p></div>
+<img class="shot" src="images/science-2-processed.jpg" alt="Icons for ways of processing food: washed, cut, cooked, frozen, dried, canned and fermented">
+</div>
+<div class="two">
+<img class="shot" src="images/science-3-nova.jpg" alt="The four NOVA food groups, with group 4, ultra-processed, highlighted">
+<div><h2>The four NOVA groups</h2>
+<p>Scientists often sort food by how much it has been processed:</p>
+<ol><li><b>Unprocessed or minimally processed:</b> rice, fresh fish, frozen vegetables</li><li><b>Cooking ingredients:</b> oil, sugar, salt</li><li><b>Processed:</b> canned sardines, cheese</li><li><b>Ultra-processed:</b> soft drinks, chips, instant noodles</li></ol>
+<p>Frozen peas and a soft drink have both been processed, but they are in very different groups.</p>
+<p class="src">Source: Monteiro et al. (2019)</p></div>
+</div>
+</section>
+<section>
+<h2>Where the claim is right</h2>
+<div class="two">
+<div><h3>People ate about 500 kcal more a day</h3>
+<p>In a controlled trial, 20 adults ate an ultra-processed diet for two weeks and an unprocessed diet for two weeks. They could eat as much as they wanted.</p>
+<p>On the ultra-processed diet they ate about 500 kcal more each day, and they gained weight.</p>
+<p class="src">Source: Hall et al. (2019)</p></div>
+<img class="shot" src="images/science-4-trial.jpg" alt="Ultra-processed diet compared with unprocessed diet: 500 kcal more per day">
+</div>
+<div class="two">
+<img class="shot" src="images/science-5-linked.jpg" alt="Linked to does not mean causes">
+<div><h3>Large studies show a link</h3>
+<p>Studies that followed many people for years linked eating more ultra-processed food to problems such as heart disease and type 2 diabetes.</p>
+<p>A link is not proof of cause. People who eat more of these foods may also differ in other ways.</p>
+<p class="src">Sources: Srour et al. (2019); Lane et al. (2024)</p></div>
+</div>
+</section>
+<section>
+<h2>Where the claim is wrong</h2>
+<div class="two">
+<div><h3>Frozen can be as good as fresh</h3>
+<p>One study found that frozen fruit and vegetables had similar vitamin levels to fresh ones. Sometimes they had more than “fresh” produce that had been kept in the fridge for days.</p>
+<p class="src">Source: Li et al. (2017)</p></div>
+<img class="shot" src="images/science-6-frozen.jpg" alt="Fresh and frozen vegetables with similar vitamin levels">
+</div>
+<div class="two">
+<img class="shot" src="images/science-7-tomato.jpg" alt="Cooked tomato gives more lycopene that the body can take in than raw tomato">
+<div><h3>Cooking can add a benefit</h3>
+<p>Cooking breaks down a tomato’s cell walls. This lets our body take in more lycopene, a helpful antioxidant. Some vitamin C is lost along the way.</p>
+<p class="src">Source: Dewanto et al. (2002)</p></div>
+</div>
+<div class="two">
+<div><h3>Natural sugar is still sugar</h3>
+<p>Honey and gula melaka are natural, but your body still treats them as sugar. Too much is still too much.</p></div>
+<img class="shot" src="images/science-8-honey.jpg" alt="Honey and gula melaka beside a nutrition table with total sugars circled">
+</div>
+</section>
+<section class="dark">
+<h2>What the evidence cannot tell us</h2>
+<ul><li>Most of the large studies show links, not causes.</li><li>The controlled trial was small and short.</li><li>NOVA puts some very different foods in the same group, and some scientists criticise it.</li><li>The laboratory studies tested only certain foods, such as tomatoes and frozen vegetables.</li></ul>
+<p>Even so, there is enough evidence to say that “always” is wrong.</p>
+</section>
+</div>
+
+<div class="page" id="microbes">
+<picture><source media="(max-aspect-ratio:4/5)" srcset="images/bg-microbes-phone.jpg"><img class="scene" src="images/bg-microbes.jpg" alt=""></picture>
+<div class="hero short"><h1>Microbes &amp; Safety<span>When processing protects us</span></h1></div>
+<section>
+<h2>Tiny living things, big difference</h2>
+<p>Microbes are living things too small to see, such as bacteria and moulds. Some are useful: we need them to make tempeh and yoghurt. Others can make us ill.</p>
+<p>“Natural” does not mean free from harmful microbes. This is where some types of processing help.</p>
+</section>
+<section>
+<div class="two">
+<img class="shot" src="images/microbes-2-milk.jpg" alt="Pasteurised milk with a shield, beside raw milk with bacteria and a warning sign">
+<div><h2>Bacteria in raw milk</h2>
+<p>Raw milk can carry harmful bacteria such as <i>Campylobacter</i> and <i>Listeria</i>. <i>Listeria</i> can even grow in the fridge, so keeping raw milk cold is not enough.</p>
+<p><b>Pasteurisation</b> heats milk just enough to kill harmful bacteria. The milk is more processed, and safer.</p>
+<p>The same idea applies to juice: unpasteurised juice can carry harmful <i>E. coli</i>, however natural it is.</p>
+<p class="src">Source: World Health Organization (2026)</p></div>
+</div>
+</section>
+<section>
+<div class="two">
+<div><h2>Mould on nuts and grains</h2>
+<p>Some moulds, such as <i>Aspergillus flavus</i>, grow on nuts and grains kept in warm, damp conditions. They can make <b>aflatoxin</b>, a poison that can damage the liver.</p>
+<p>Mould can grow deep inside food, not only on the surface. Aflatoxin and similar poisons also usually survive food processing, so prevention matters most.</p>
+<p><b>Drying</b> food properly and storing it dry stops most mould from growing.</p>
+<p class="src">Source: World Health Organization (2023)</p></div>
+<img class="shot" src="images/microbes-3-mould.jpg" alt="Mouldy nuts that can contain aflatoxin, and raw cassava that can release cyanide">
+</div>
+<p style="margin-top:28px"><b>Not every natural poison comes from microbes.</b> Raw cassava contains plant compounds that can release cyanide, so it must be prepared properly before eating.</p>
+</section>
+<section>
+<h2>How processing helps</h2>
+<div class="scroll"><table><tr><th>Problem</th><th>Natural food affected</th><th>What helps</th></tr>
+<tr><td>Harmful bacteria</td><td>Raw milk, unpasteurised juice</td><td>Pasteurising: heat kills the bacteria</td></tr>
+<tr><td>Mould that makes aflatoxin</td><td>Nuts and grains</td><td>Drying: mould usually cannot grow on properly dried food</td></tr></table></div>
+</section>
+<section>
+<h2>What you can do at home</h2>
+<ul><li>Choose milk and juice marked “pasteurised”.</li><li>Keep nuts, rice and grains dry and in closed containers.</li><li>Throw away nuts or grains that look mouldy. Do not just remove the mouldy part.</li></ul>
+</section>
+</div>
+
+<div class="page" id="community">
+<picture><source media="(max-aspect-ratio:4/5)" srcset="images/bg-community-phone.jpg"><img class="scene" src="images/bg-community.jpg" alt=""></picture>
+<div class="hero short"><h1>Our Community<span>What people told us</span></h1></div>
+<section>
+<h2>We showed it to real people</h2>
+<p>We showed our video to people in our community. We recorded ten short interviews, and 11 people filled in our feedback form.</p>
+<p>All 11 were between 18 and 25 years old, so these results do not speak for everyone.</p>
+</section>
+<section>
+<h2>What we found</h2>
+<img class="shot" src="images/community-2-results.jpg" alt="Before the video, all 11 people agreed that natural food is always healthier. After the video, 8 still agreed and 3 disagreed." style="margin-bottom:32px">
+<div class="three">
+<div><h3>3 out of 11 changed their minds</h3><p>Before the video, all 11 agreed that natural food is always healthier. After it, 8 still agreed.</p></div>
+<div><h3>6 out of 11 will look closer</h3><p>They said they will check the label, or what is inside, before they choose their food.</p></div>
+<div><h3>4.6 out of 5 for clarity</h3><p>People also gave the video 4.7 out of 5 for being interesting.</p></div>
+</div>
+</section>
+<section>
+<h2>In their own words</h2>
+<blockquote>“Natural does not always mean healthy.”</blockquote>
+<blockquote>“I will look at the contents of the food first.”</blockquote>
+<blockquote>“I learned that natural food contains more nutrients and is good for our health.”</blockquote>
+<p class="src">Answers from our feedback form, translated from Malay. You can also hear people from our community in the video.</p>
+</section>
+<section class="dark">
+<h2>What we learned</h2>
+<p>People liked the video, but most of them still believed the myth afterwards. A strong belief is hard to change with one short video.</p>
+<p>Some people remembered “natural food is better” instead of our real message. Next time, we would explain the word “always” more clearly, and use more pictures and everyday examples, as our viewers suggested.</p>
+</section>
+</div>
+
+<div class="page" id="team">
+<picture><source media="(max-aspect-ratio:4/5)" srcset="images/bg-team-phone.jpg"><img class="scene" src="images/bg-team.jpg" alt=""></picture>
+<div class="hero short"><h1>Meet the Team</h1></div>
+<div class="logos"><img src="images/logo-upsi.png" alt="Universiti Pendidikan Sultan Idris logo"><img src="images/logo-fsm.png" alt="Faculty of Science and Mathematics, UPSI logo"></div>
+<section>
+<h2>Seven students, one myth</h2>
+<p>We are studying for a Bachelor of Education (Information Technology) with Honours, or <i>ISMP Teknologi Maklumat dengan Kepujian</i>, at Universiti Pendidikan Sultan Idris (UPSI). We made this project for the Food Science and Nutrition course. Each of us led one part.</p>
+<div class="team">
+<div class="person"><img src="images/team-2-arif.png" alt=""><div><h3>Muhammad Arif bin Zaharudin</h3><p class="src">D20231106538</p><p>Video Editor &amp; Webpage Designer</p></div></div>
+<div class="person"><img src="images/team-3-azwaleza.png" alt=""><div><h3>Azwaleza binti Azlan</h3><p class="src">D20231106532</p><p>Script Writer</p></div></div>
+<div class="person"><img src="images/team-4-aisyah.png" alt=""><div><h3>Nur Aisyah Maisara binti Rosli</h3><p class="src">D20231106502</p><p>Research &amp; References (fact checker)</p></div></div>
+<div class="person"><img src="images/team-5-danish.png" alt=""><div><h3>Muhammad Danish Erffan bin Mohd Latfi</h3><p class="src">D20231106471</p><p>Visual &amp; Storyboard Designer</p></div></div>
+<div class="person"><img src="images/team-6-shahirah.png" alt=""><div><h3>Siti Shahirah Aqilah binti Kamal Azmi</h3><p class="src">D20231106480</p><p>Scientific Content Reviewer (evidence, verdict &amp; limitations)</p></div></div>
+<div class="person"><img src="images/team-7-irman.png" alt=""><div><h3>Muhammad Irman bin Irwan</h3><p class="src">D20231106440</p><p>Community Feedback Coordinator</p></div></div>
+<div class="person"><img src="images/team-8-nurhafiza.png" alt=""><div><h3>Nurhafiza Nadzirah binti Saiful</h3><p class="src">D20231106464</p><p>Community Interviews &amp; Google Form</p></div></div>
+</div>
+</section>
+</div>
+
+<div class="page" id="references">
+<picture><source media="(max-aspect-ratio:4/5)" srcset="images/bg-references-phone.jpg"><img class="scene" src="images/bg-references.jpg" alt=""></picture>
+<div class="hero short"><h1>References<span>and credits</span></h1></div>
+<section>
+<h2>References</h2>
+<ol class="refs">
+<li>Monteiro, C. A., et al. (2019). Ultra-processed foods: what they are and how to identify them. <i>Public Health Nutrition, 22</i>(5), 936–941. <a target="_blank" rel="noopener" href="https://doi.org/10.1017/S1368980018003762">https://doi.org/10.1017/S1368980018003762</a></li>
+<li>Hall, K. D., et al. (2019). Ultra-processed diets cause excess calorie intake and weight gain: an inpatient randomized controlled trial of ad libitum food intake. <i>Cell Metabolism, 30</i>(1), 67–77. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cmet.2019.05.008">https://doi.org/10.1016/j.cmet.2019.05.008</a></li>
+<li>Srour, B., et al. (2019). Ultra-processed food intake and risk of cardiovascular disease: prospective cohort study (NutriNet-Santé). <i>BMJ, 365</i>, l1451. <a target="_blank" rel="noopener" href="https://doi.org/10.1136/bmj.l1451">https://doi.org/10.1136/bmj.l1451</a></li>
+<li>Lane, M. M., et al. (2024). Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses. <i>BMJ, 384</i>, e077310. <a target="_blank" rel="noopener" href="https://doi.org/10.1136/bmj-2023-077310">https://doi.org/10.1136/bmj-2023-077310</a></li>
+<li>Dewanto, V., Wu, X., Adom, K. K., &amp; Liu, R. H. (2002). Thermal processing enhances the nutritional value of tomatoes by increasing total antioxidant activity. <i>Journal of Agricultural and Food Chemistry, 50</i>(10), 3010–3014. <a target="_blank" rel="noopener" href="https://doi.org/10.1021/jf0115589">https://doi.org/10.1021/jf0115589</a></li>
+<li>Li, L., Pegg, R. B., Eitenmiller, R. R., Chun, J. Y., &amp; Kerrihard, A. L. (2017). Selected nutrient analyses of fresh, fresh-stored, and frozen fruits and vegetables. <i>Journal of Food Composition and Analysis, 59</i>, 8–17. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jfca.2017.02.002">https://doi.org/10.1016/j.jfca.2017.02.002</a></li>
+<li>World Health Organization. (2023, March 10). <i>Natural toxins in food</i> [Fact sheet]. <a target="_blank" rel="noopener" href="https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food">https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food</a></li>
+<li>World Health Organization. (2023, October 2). <i>Mycotoxins</i> [Fact sheet]. <a target="_blank" rel="noopener" href="https://www.who.int/news-room/fact-sheets/detail/mycotoxins">https://www.who.int/news-room/fact-sheets/detail/mycotoxins</a></li>
+<li>World Health Organization. (2026, June 4). <i>Food safety</i> [Fact sheet]. <a target="_blank" rel="noopener" href="https://www.who.int/news-room/fact-sheets/detail/food-safety">https://www.who.int/news-room/fact-sheets/detail/food-safety</a></li>
+<li>National Coordinating Committee on Food and Nutrition. (2021). <i>Malaysian Dietary Guidelines 2020</i>. Ministry of Health Malaysia.</li>
+<li><i>Food Regulations 1985</i>, P.U.(A) 437/1985 (Malaysia), regulations 11 and 18B.</li>
+<li>Che Abdul Rahim, N., Ahmad, M. H., Man, C. S., Zainuddin, A. A., Wan Shakira Rodzlan Hasani, Ganapathy, S. S., &amp; Ahmad, N. A. (2022). Factors influencing the levels of awareness on Malaysian Healthy Plate concept among rural adults in Malaysia. <i>International Journal of Environmental Research and Public Health, 19</i>(10), 6257. <a target="_blank" rel="noopener" href="https://doi.org/10.3390/ijerph19106257">https://doi.org/10.3390/ijerph19106257</a></li>
+</ol>
+</section>
+<section>
+<h2>Credits</h2>
+<ul><li>Narration: text-to-speech voices</li><li>All brands and labels shown are illustrations of invented products</li><li>Thank you to everyone in our community who watched the video and gave feedback</li></ul>
+</section>
+</div>
+</main>
+<footer>Read the label, <span>not the claim.</span>
+<p>SBK3023 Food Science and Nutrition (Group A)<br>Lecturer: Ts. Dr. Suzita Binti Ramli</p>
+<p>Created by SBK TEAM 🧪🥦 2026</p></footer>
+<script>
+var top_=document.querySelector('header'),btn=document.getElementById('menu');
+function menu(open){top_.classList.toggle('open',open);btn.setAttribute('aria-expanded',open)}
+btn.onclick=function(){menu(!top_.classList.contains('open'))};
+function show(){var id=location.hash.slice(1)||'home',v=id==='video',p=document.getElementById(id);
+if(v||!p||!p.classList.contains('page'))id='home';
+document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id===id)});
+document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.hash==='#'+id)});
+document.querySelectorAll('video').forEach(function(m){m.pause()});menu(false);
+if(v)scrollTo(0,document.getElementById('video').offsetTop-90);else scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
